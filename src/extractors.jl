@@ -121,7 +121,7 @@ Extracts a JSON object from a request and converts it into a custom struct
 """
 function extract(param::Param{Json{T}}, request::LazyRequest) :: Json{T} where {T}
     instance = safe_extract(param) do 
-        JSON3.read(textbody(request), T) 
+        JSON3.read(textbody(request), T; allow_inf = true) 
     end
     valid_instance = try_validate(param, instance)
     return Json(valid_instance)

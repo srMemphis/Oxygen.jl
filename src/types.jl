@@ -129,7 +129,7 @@ end
 
 function jsonbody(req::LazyRequest) :: Nullable{JSON3.Object}
     if isnothing(req.jsonbody[])
-        req.jsonbody[] = json(req.request)
+        req.jsonbody[] = json(req.request, allow_inf = true)
     end
     return req.jsonbody[] 
 end
